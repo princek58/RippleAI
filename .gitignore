@@ -7,7 +7,7 @@ backend/data/*
 dist
 build
 *.zip
-!samples/python-demo-sample.zip
+!samples/*.zip
 *.tsbuildinfo
 frontend/qa-screenshots/
 frontend/test-results/
