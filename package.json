@@ -9,6 +9,9 @@
     "url": "https://github.com/YOUR-USERNAME/RippleAI.git"
   },
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "workspaces": [
     "frontend",
     "backend",
