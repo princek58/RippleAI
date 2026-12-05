@@ -1,0 +1,3 @@
+ReferenceError: db is not defined
+    at Object.handler (C:\RippleAI\backend\routes\fees.js:15:3)
+    at Layer.handle (C:\RippleAI\node_modules\express\lib\router\layer.js:95:5)

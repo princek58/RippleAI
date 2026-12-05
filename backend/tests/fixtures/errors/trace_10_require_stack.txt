@@ -1,0 +1,4 @@
+Error: Cannot find module './feeService'
+Require stack:
+- /app/backend/routes/fees.js
+- /app/backend/server.js

@@ -1,0 +1,82 @@
+[
+  {
+    "fingerprint": "d6bd00dff26bdad07d2efeefe7f7b6120f817606c0ed37a9598d6c9c069aa646",
+    "rule_id": "circular_dependency",
+    "title": "Circular dependency between format.js and helpers.js",
+    "severity": "low",
+    "file_path": "backend/utils/format.js",
+    "line_start": 1,
+    "line_end": 1,
+    "discriminant": "backend/utils/format.js->backend/utils/helpers.js"
+  },
+  {
+    "fingerprint": "19c89698615547926535cdc5dcfe075216957eee8217156f8b508b4dd55dce81",
+    "rule_id": "isolated_file",
+    "title": "Isolated file \"legacyReport.js\" is never imported or tested",
+    "severity": "low",
+    "file_path": "backend/services/legacyreport.js",
+    "line_start": 1,
+    "line_end": 1,
+    "discriminant": "_isolated_"
+  },
+  {
+    "fingerprint": "674f778c498785aeb064326075dce5b60cf60197c521fd3a43a39767bbf28016",
+    "rule_id": "isolated_file",
+    "title": "Isolated file \"MarksTable.tsx\" is never imported or tested",
+    "severity": "low",
+    "file_path": "frontend/src/components/markstable.tsx",
+    "line_start": 1,
+    "line_end": 1,
+    "discriminant": "_isolated_"
+  },
+  {
+    "fingerprint": "8e7f13145130e1fc8de6c4822c316997ab5c2f007210c49b25c89cd22dccc2dd",
+    "rule_id": "isolated_file",
+    "title": "Isolated file \"Dynamic.tsx\" is never imported or tested",
+    "severity": "low",
+    "file_path": "frontend/src/pages/dynamic.tsx",
+    "line_start": 1,
+    "line_end": 1,
+    "discriminant": "_isolated_"
+  },
+  {
+    "fingerprint": "9205592676c5959719e0f31e798d6df050079aff92d51cc5094ea221530c6d00",
+    "rule_id": "isolated_file",
+    "title": "Isolated file \"NoticePage.tsx\" is never imported or tested",
+    "severity": "low",
+    "file_path": "frontend/src/pages/noticepage.tsx",
+    "line_start": 1,
+    "line_end": 1,
+    "discriminant": "_isolated_"
+  },
+  {
+    "fingerprint": "56f69d6698900f971111ca160e9871112373e71f31590a604d852613db07341e",
+    "rule_id": "env_undeclared",
+    "title": "Undeclared environment variable \"JWT_SECRET\"",
+    "severity": "medium",
+    "file_path": "backend/config/db.js",
+    "line_start": 2,
+    "line_end": 2,
+    "discriminant": "jwt_secret"
+  },
+  {
+    "fingerprint": "c78e6ed013d5a74c7e4f764a17de58b13cb7ee7736bd33e0043d9b06dcb35aff",
+    "rule_id": "api_unmatched_call",
+    "title": "Unmatched API call \"GET /api/notice/list\" in NoticePage.tsx",
+    "severity": "medium",
+    "file_path": "frontend/src/pages/noticepage.tsx",
+    "line_start": 13,
+    "line_end": 13,
+    "discriminant": "get:/api/notice/list"
+  },
+  {
+    "fingerprint": "38a7c29bfa50e8d1a19f03248c89b7ec682390c587428f7d934892c90e6328a1",
+    "rule_id": "env_undeclared",
+    "title": "Undeclared environment variable \"PAYMENT_GATEWAY_KEY\"",
+    "severity": "medium",
+    "file_path": "backend/config/db.js",
+    "line_start": 3,
+    "line_end": 3,
+    "discriminant": "payment_gateway_key"
+  }
+]

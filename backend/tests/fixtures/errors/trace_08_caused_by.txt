@@ -1,0 +1,4 @@
+Error: Query failed
+    at executeQuery (backend/src/db/connection.ts:88:10)
+Caused by: TypeError: Cannot read property 'prepare' of null
+    at Database.get (backend/src/db/connection.ts:92:15)

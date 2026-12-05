@@ -1,0 +1,10 @@
+{
+  "fileA": "backend/models/Notice.js",
+  "fileB": "backend/services/noticeService.js",
+  "sharedRoot": "backend/config/db.js",
+  "evidencePaths": [
+    "backend/models/Notice.js",
+    "backend/config/db.js",
+    "backend/services/noticeService.js"
+  ]
+}

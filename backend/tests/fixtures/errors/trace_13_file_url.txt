@@ -1,0 +1,2 @@
+Error: Test error
+    at runTest (file:///C:/RippleAI/backend/tests/module_impact.test.ts:45:10)

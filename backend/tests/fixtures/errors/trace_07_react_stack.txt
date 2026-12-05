@@ -1,0 +1,5 @@
+The above error occurred in the <NoticePage> component:
+    at NoticePage (src/pages/NoticePage.tsx:13)
+    at div
+    at Layout (src/components/Layout.tsx:45)
+    at App (src/App.tsx:20)

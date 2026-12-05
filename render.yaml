@@ -1,0 +1,75 @@
+# Proposed Render Blueprint (reference copy; root render.yaml is protected)
+# Single-instance Web Service running Express backend + Litestream SQLite replication.
+
+services:
+  - type: web
+    name: ripple-ai-backend
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci && npm run build:backend
+    startCommand: node scripts/litestream/start-with-litestream.mjs
+    healthCheckPath: /api/health
+    disk:
+      name: ripple-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DB_PATH
+        value: /var/data/ripple.db
+      - key: STORAGE_DRIVER
+        value: s3
+      - key: STORAGE_PATH
+        value: /var/data/storage
+      - key: TEMP_STORAGE_PATH
+        value: /var/data/tmp
+      - key: ACCOUNTS_ENFORCED
+        value: "true"
+      - key: SIGNUP_ENABLED
+        value: "true"
+      - key: EMAIL_REQUIRED_AT_SIGNUP
+        value: "true"
+      - key: DISPOSABLE_EMAIL_BLOCK
+        value: "true"
+      - key: QUOTAS_ENABLED
+        value: "true"
+      - key: MAX_PROJECTS_PER_USER
+        value: "5"
+      - key: AI_QUESTIONS_PER_HOUR_PER_USER
+        value: "20"
+      - key: MAIL_DRIVER
+        value: brevo
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false
+      - key: APP_SESSION_SECRET
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_PREFIX
+        value: prod/
+      - key: LITESTREAM_REPLICA_PATH
+        value: litestream/ripple.db
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

@@ -1,0 +1,709 @@
+{
+  "projectId": "dc4f7b9a-8571-44c7-8aa9-0e2c07f93727",
+  "scanId": "76182823-9fba-4c54-a115-61bd6b088e3a",
+  "generatedAt": "STATIC_TIMESTAMP",
+  "provenance": "read_not_run",
+  "inventory": {
+    "languages": [
+      {
+        "name": "JavaScript",
+        "fileCount": 13,
+        "percentage": 81.2
+      },
+      {
+        "name": "TypeScript (TSX)",
+        "fileCount": 3,
+        "percentage": 18.8
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "Express",
+        "confidence": "Likely",
+        "evidence": "backend/routes/fees.js: found in code; no package.json in project"
+      },
+      {
+        "name": "React",
+        "confidence": "Likely",
+        "evidence": "frontend/src/components/MarksTable.tsx: found in code; no package.json in project"
+      }
+    ],
+    "libraries": [],
+    "entrypoints": [
+      {
+        "path": "backend/server.js",
+        "role": "server",
+        "confidence": "Detected",
+        "evidence": "Backend service initialization file: backend/server.js"
+      }
+    ],
+    "scripts": [],
+    "configFiles": [
+      ".env.example"
+    ],
+    "note": "No package.json found in project; dependency list derived from code inspection only.",
+    "envVariables": [
+      {
+        "name": "DB_URL",
+        "readBy": [
+          "backend/config/db.js"
+        ],
+        "declaredInTemplate": true,
+        "source": "template"
+      },
+      {
+        "name": "JWT_SECRET",
+        "readBy": [
+          "backend/config/db.js"
+        ],
+        "declaredInTemplate": false,
+        "source": "code"
+      }
+    ]
+  },
+  "architecture": {
+    "style": {
+      "name": "Client-server web app",
+      "confidence": "Detected",
+      "evidence": [
+        "Detected client_server_split: distinct frontend and backend directories",
+        "Detected rest_route_mounting: Express/REST route handlers mounted on server"
+      ]
+    },
+    "modules": [
+      {
+        "id": "fees",
+        "label": "fees",
+        "fileCount": 1,
+        "role": "Backend service module",
+        "confidence": "Detected"
+      },
+      {
+        "id": "login",
+        "label": "login",
+        "fileCount": 1,
+        "role": "Backend service module",
+        "confidence": "Detected"
+      },
+      {
+        "id": "marks",
+        "label": "marks",
+        "fileCount": 3,
+        "role": "Full-stack feature module",
+        "confidence": "Detected"
+      },
+      {
+        "id": "notices",
+        "label": "notices",
+        "fileCount": 5,
+        "role": "Full-stack feature module",
+        "confidence": "Detected"
+      },
+      {
+        "id": "shared",
+        "label": "shared",
+        "fileCount": 7,
+        "role": "Shared configuration & utilities",
+        "confidence": "Detected"
+      }
+    ],
+    "connections": [
+      {
+        "from": "notices",
+        "to": "shared",
+        "relation": "imports",
+        "count": 2,
+        "kind": "import"
+      },
+      {
+        "from": "shared",
+        "to": "notices",
+        "relation": "imports",
+        "count": 1,
+        "kind": "import"
+      },
+      {
+        "from": "shared",
+        "to": "marks",
+        "relation": "imports",
+        "count": 1,
+        "kind": "import"
+      },
+      {
+        "from": "shared",
+        "to": "login",
+        "relation": "imports",
+        "count": 1,
+        "kind": "import"
+      }
+    ]
+  },
+  "requestJourneys": [
+    {
+      "id": "journey-get-api-notices",
+      "title": "GET /api/notices",
+      "method": "GET",
+      "endpoint": "/api/notices",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "client_component",
+          "nodeId": "e956fd96-81fc-40b6-9572-1efd01f43382",
+          "label": "NoticePage.tsx",
+          "path": "frontend/src/pages/NoticePage.tsx",
+          "relationToNext": "calls",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 2,
+          "type": "api_endpoint",
+          "nodeId": "82827c0e-47ed-425a-a875-8b9e3f5b84f4",
+          "label": "GET /api/notices",
+          "path": "/api/notices",
+          "relationToNext": "serves",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 3,
+          "type": "route_handler",
+          "nodeId": "91085434-c0b3-40ee-91c0-1bb02d69dded",
+          "label": "notices.js",
+          "path": "backend/routes/notices.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 4,
+          "type": "server_mount",
+          "nodeId": "09023808-6a10-4b36-88c7-523692e09f0f",
+          "label": "server.js (app.use(\"/api/notices\", ...))",
+          "path": "backend/server.js",
+          "relationToNext": "mounts",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 5,
+          "type": "service",
+          "nodeId": "893009e4-3cfd-4860-9b38-b0d6cd3bcf28",
+          "label": "noticeService.js",
+          "path": "backend/services/noticeService.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 6,
+          "type": "model",
+          "nodeId": "f9e1045c-80bc-4f6e-8478-8f9a64de55dd",
+          "label": "Notice.js",
+          "path": "backend/models/Notice.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 7,
+          "type": "database",
+          "nodeId": "c206dffe-4527-48b9-8fda-c5347779e159",
+          "label": "db.js",
+          "path": "backend/config/db.js",
+          "relationToNext": "reads",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 8,
+          "type": "config",
+          "nodeId": "81da4828-1fa4-4276-929d-c20d887f33a7",
+          "label": "DB_URL (read by backend/config/db.js)",
+          "path": "DB_URL",
+          "relationToNext": "reads",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 9,
+          "type": "config",
+          "nodeId": "84bcf7ae-7270-422f-8794-b9604db52dc1",
+          "label": "JWT_SECRET (read by backend/config/db.js)",
+          "path": "JWT_SECRET",
+          "confidence": "Detected"
+        }
+      ],
+      "databaseAccess": {
+        "detected": true,
+        "modelPath": "backend/models/Notice.js",
+        "confidence": "Detected",
+        "note": "Model file found via static import. Queries are read, not run."
+      },
+      "unresolvedNotes": [],
+      "confidence": "Detected",
+      "confidenceReason": "All request steps statically detected from source code."
+    },
+    {
+      "id": "journey-post-api-notices",
+      "title": "POST /api/notices",
+      "method": "POST",
+      "endpoint": "/api/notices",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "api_endpoint",
+          "nodeId": "a356c54c-1db9-480f-aaaf-7f243fe22d79",
+          "label": "POST /api/notices",
+          "path": "/api/notices",
+          "relationToNext": "serves",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 2,
+          "type": "route_handler",
+          "nodeId": "91085434-c0b3-40ee-91c0-1bb02d69dded",
+          "label": "notices.js",
+          "path": "backend/routes/notices.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 3,
+          "type": "server_mount",
+          "nodeId": "09023808-6a10-4b36-88c7-523692e09f0f",
+          "label": "server.js (app.use(\"/api/notices\", ...))",
+          "path": "backend/server.js",
+          "relationToNext": "mounts",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 4,
+          "type": "service",
+          "nodeId": "893009e4-3cfd-4860-9b38-b0d6cd3bcf28",
+          "label": "noticeService.js",
+          "path": "backend/services/noticeService.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 5,
+          "type": "model",
+          "nodeId": "f9e1045c-80bc-4f6e-8478-8f9a64de55dd",
+          "label": "Notice.js",
+          "path": "backend/models/Notice.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 6,
+          "type": "database",
+          "nodeId": "c206dffe-4527-48b9-8fda-c5347779e159",
+          "label": "db.js",
+          "path": "backend/config/db.js",
+          "relationToNext": "reads",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 7,
+          "type": "config",
+          "nodeId": "81da4828-1fa4-4276-929d-c20d887f33a7",
+          "label": "DB_URL (read by backend/config/db.js)",
+          "path": "DB_URL",
+          "relationToNext": "reads",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 8,
+          "type": "config",
+          "nodeId": "84bcf7ae-7270-422f-8794-b9604db52dc1",
+          "label": "JWT_SECRET (read by backend/config/db.js)",
+          "path": "JWT_SECRET",
+          "confidence": "Detected"
+        }
+      ],
+      "databaseAccess": {
+        "detected": true,
+        "modelPath": "backend/models/Notice.js",
+        "confidence": "Detected",
+        "note": "Model file found via static import. Queries are read, not run."
+      },
+      "unresolvedNotes": [],
+      "confidence": "Detected",
+      "confidenceReason": "All request steps statically detected from source code."
+    },
+    {
+      "id": "journey-get-api-marks",
+      "title": "GET /api/marks",
+      "method": "GET",
+      "endpoint": "/api/marks",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "client_component",
+          "nodeId": "365be7ce-841a-4d01-9c55-5dd5925251f8",
+          "label": "MarksTable.tsx",
+          "path": "frontend/src/components/MarksTable.tsx",
+          "relationToNext": "calls",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 2,
+          "type": "api_endpoint",
+          "nodeId": "457fd6e7-b7b2-47e1-afd5-9ab941f3a8a8",
+          "label": "GET /api/marks",
+          "path": "/api/marks",
+          "relationToNext": "serves",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 3,
+          "type": "route_handler",
+          "nodeId": "8a5c3889-a98d-4253-bbca-809e8b8f0fff",
+          "label": "marks.js",
+          "path": "backend/routes/marks.js",
+          "relationToNext": "imports",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 4,
+          "type": "server_mount",
+          "nodeId": "09023808-6a10-4b36-88c7-523692e09f0f",
+          "label": "server.js (app.use(\"/api/marks\", ...))",
+          "path": "backend/server.js",
+          "relationToNext": "mounts",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 5,
+          "type": "service",
+          "nodeId": "0e3ed58c-9494-45ca-96ee-61b9f2ea5b74",
+          "label": "marksService.js",
+          "path": "backend/services/marksService.js",
+          "confidence": "Detected"
+        }
+      ],
+      "databaseAccess": {
+        "detected": false,
+        "confidence": "Unknown",
+        "note": "No direct model import detected on this request path."
+      },
+      "unresolvedNotes": [],
+      "confidence": "Detected",
+      "confidenceReason": "All request steps statically detected from source code."
+    },
+    {
+      "id": "journey-post-api-login",
+      "title": "POST /api/login",
+      "method": "POST",
+      "endpoint": "/api/login",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "api_endpoint",
+          "nodeId": "aa9a9035-0a52-4b23-9aa1-fd4aab83f3ac",
+          "label": "POST /api/login",
+          "path": "/api/login",
+          "relationToNext": "serves",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 2,
+          "type": "route_handler",
+          "nodeId": "f4a5360d-e20c-40a4-af8f-71dfe0643bda",
+          "label": "login.js",
+          "path": "backend/routes/login.js",
+          "confidence": "Detected"
+        },
+        {
+          "stepIndex": 3,
+          "type": "server_mount",
+          "nodeId": "09023808-6a10-4b36-88c7-523692e09f0f",
+          "label": "server.js (app.use(\"/api/login\", ...))",
+          "path": "backend/server.js",
+          "relationToNext": "mounts",
+          "confidence": "Detected"
+        }
+      ],
+      "databaseAccess": {
+        "detected": false,
+        "confidence": "Unknown",
+        "note": "No direct model import detected on this request path."
+      },
+      "unresolvedNotes": [],
+      "confidence": "Detected",
+      "confidenceReason": "All request steps statically detected from source code."
+    }
+  ],
+  "brokenCalls": [
+    {
+      "id": "broken-call-e956fd-api-notice-list",
+      "title": "GET /api/notice/list",
+      "method": "GET",
+      "endpoint": "/api/notice/list",
+      "findingId": "544b6986-ea85-40d8-8a3f-5b9beb5e6c0c",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "client_component",
+          "nodeId": "e956fd96-81fc-40b6-9572-1efd01f43382",
+          "label": "NoticePage.tsx",
+          "path": "frontend/src/pages/NoticePage.tsx",
+          "line": 13,
+          "relationToNext": "calls",
+          "confidence": "Unknown"
+        },
+        {
+          "stepIndex": 2,
+          "type": "api_endpoint",
+          "label": "GET /api/notice/list (unmatched)",
+          "path": "/api/notice/list",
+          "confidence": "Unknown"
+        }
+      ],
+      "databaseAccess": {
+        "detected": false,
+        "confidence": "Unknown",
+        "note": "Unmatched API call; no backend route or database handler reached."
+      },
+      "unresolvedNotes": [
+        "Unmatched API call: GET /api/notice/list called by frontend/src/pages/NoticePage.tsx (line 13) has no matching backend route handler"
+      ],
+      "confidence": "Unknown",
+      "confidenceReason": "Unmatched API call has no matching backend route handler."
+    },
+    {
+      "id": "broken-runtime-ea31ee98",
+      "title": "Unresolved call (dynamic URL)",
+      "method": "Unknown",
+      "endpoint": "Dynamic runtime URL",
+      "steps": [
+        {
+          "stepIndex": 1,
+          "type": "client_component",
+          "nodeId": "aa2af05b-dd09-48c6-9651-10a5075962ef",
+          "label": "Dynamic.tsx",
+          "path": "frontend/src/pages/Dynamic.tsx",
+          "relationToNext": "calls",
+          "confidence": "Unknown"
+        },
+        {
+          "stepIndex": 2,
+          "type": "api_endpoint",
+          "label": "Dynamic runtime URL (unresolved)",
+          "path": "dynamic_runtime_url",
+          "confidence": "Unknown"
+        }
+      ],
+      "databaseAccess": {
+        "detected": false,
+        "confidence": "Unknown",
+        "note": "Dynamic runtime-built URL cannot be resolved statically."
+      },
+      "unresolvedNotes": [
+        "Dynamic or runtime-built URL in frontend/src/pages/Dynamic.tsx cannot be resolved to a static API endpoint"
+      ],
+      "confidence": "Unknown",
+      "confidenceReason": "Dynamic or runtime-built URL cannot be resolved to a static API endpoint."
+    }
+  ],
+  "skippedRoutes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "handlerFile": "backend/routes/fees.js",
+      "reason": "Handler file has an unresolved import and is not mounted by any server file"
+    }
+  ],
+  "resolvedClientCalls": [
+    {
+      "callerFile": "frontend/src/components/MarksTable.tsx",
+      "line": 7,
+      "method": "GET",
+      "urlPattern": "/api/marks",
+      "confidence": "Detected",
+      "via": "direct",
+      "hasEnvOrUnknownBase": false,
+      "matchedEndpoint": "/api/marks"
+    },
+    {
+      "callerFile": "frontend/src/pages/Dynamic.tsx",
+      "line": 13,
+      "method": "GET",
+      "urlPattern": "/:param",
+      "confidence": "Detected",
+      "via": "direct",
+      "hasEnvOrUnknownBase": true
+    },
+    {
+      "callerFile": "frontend/src/pages/NoticePage.tsx",
+      "line": 8,
+      "method": "GET",
+      "urlPattern": "/api/notices",
+      "confidence": "Detected",
+      "via": "direct",
+      "hasEnvOrUnknownBase": false,
+      "matchedEndpoint": "/api/notices"
+    },
+    {
+      "callerFile": "frontend/src/pages/NoticePage.tsx",
+      "line": 13,
+      "method": "GET",
+      "urlPattern": "/api/notice/list",
+      "confidence": "Detected",
+      "via": "direct",
+      "hasEnvOrUnknownBase": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "client_server_split",
+      "name": "Client-server split",
+      "confidence": "Detected",
+      "evidence": [
+        "Frontend: frontend/src/components/MarksTable.tsx, frontend/src/pages/Dynamic.tsx, frontend/src/pages/NoticePage.tsx",
+        "Backend: backend/config/db.js, backend/models/Notice.js, backend/routes/fees.js",
+        "API call: frontend/src/components/MarksTable.tsx calls GET /api/marks",
+        "API call: frontend/src/pages/NoticePage.tsx calls GET /api/notices"
+      ],
+      "description": "Frontend and backend codebases coexist with static client-to-server API calls."
+    },
+    {
+      "id": "component_based_ui",
+      "name": "Component-based UI",
+      "confidence": "Detected",
+      "evidence": [
+        "Component: frontend/src/components/MarksTable.tsx",
+        "Component: frontend/src/pages/Dynamic.tsx",
+        "Component: frontend/src/pages/NoticePage.tsx"
+      ],
+      "description": "User interface is structured into modular, reusable view components."
+    },
+    {
+      "id": "database_models",
+      "name": "Database model files",
+      "confidence": "Detected",
+      "evidence": [
+        "Model file: backend/config/db.js",
+        "Model file: backend/models/Notice.js",
+        "Model consumer: backend/services/noticeService.js imports backend/models/Notice.js"
+      ],
+      "description": "Database model files encapsulate entity schemas and are consumed by backend services or routes."
+    },
+    {
+      "id": "service_layer",
+      "name": "Dedicated service layer",
+      "confidence": "Detected",
+      "evidence": [
+        "Service file: backend/services/legacyReport.js",
+        "Service file: backend/services/marksService.js",
+        "Service file: backend/services/noticeService.js",
+        "Consumer: backend/routes/marks.js imports backend/services/marksService.js",
+        "Consumer: backend/routes/notices.js imports backend/services/noticeService.js"
+      ],
+      "description": "Business logic is encapsulated into dedicated service files separate from transport/routing."
+    },
+    {
+      "id": "env_configuration",
+      "name": "Environment configuration",
+      "confidence": "Detected",
+      "evidence": [
+        "Template: .env.example",
+        "Reader: .env.example reads DB_URL",
+        "Reader: backend/config/db.js reads DB_URL, JWT_SECRET"
+      ],
+      "description": "Environment variables or template configurations are present for externalized settings."
+    },
+    {
+      "id": "layered_backend",
+      "name": "Layered backend",
+      "confidence": "Detected",
+      "evidence": [
+        "Routes: backend/routes/fees.js, backend/routes/login.js, backend/routes/marks.js, backend/routes/notices.js",
+        "Services: backend/services/legacyReport.js, backend/services/marksService.js, backend/services/noticeService.js",
+        "Models: backend/config/db.js, backend/models/Notice.js",
+        "Layered chain: backend/routes/notices.js -> backend/services/noticeService.js -> backend/models/Notice.js",
+        "Layer dependency: backend/routes/marks.js imports backend/services/marksService.js",
+        "Layer dependency: backend/routes/notices.js imports backend/services/noticeService.js",
+        "Layer dependency: backend/services/noticeService.js imports backend/models/Notice.js"
+      ],
+      "description": "Backend code separates concerns across routes, services, and data models with full route-to-service-to-model import chain (backend/routes/notices.js -> backend/services/noticeService.js -> backend/models/Notice.js)."
+    },
+    {
+      "id": "rest_route_mounting",
+      "name": "REST route mounting",
+      "confidence": "Detected",
+      "evidence": [
+        "Endpoint: POST /api/login",
+        "Endpoint: GET /api/marks",
+        "Endpoint: GET /api/notices",
+        "Endpoint: POST /api/notices",
+        "Handler: backend/routes/login.js serves POST /api/login",
+        "Handler: backend/routes/marks.js serves GET /api/marks",
+        "Router mount root: backend/server.js"
+      ],
+      "description": "Modular Express routers mount grouped HTTP endpoints under structured URL prefixes."
+    },
+    {
+      "id": "test_suite",
+      "name": "Test files present",
+      "confidence": "Detected",
+      "evidence": [
+        "Test file: backend/tests/notices.test.js",
+        "Test link: backend/tests/notices.test.js tests backend/services/noticeService.js"
+      ],
+      "description": "Automated test files present with 1 source file(s) covered by static test imports."
+    }
+  ],
+  "findingsSummary": {
+    "total": 9,
+    "bySeverity": {
+      "high": 1,
+      "medium": 2,
+      "low": 6,
+      "critical": 0
+    }
+  },
+  "envVariables": [
+    {
+      "name": "DB_URL",
+      "readBy": [
+        "backend/config/db.js"
+      ],
+      "declaredInTemplate": true,
+      "source": "template"
+    },
+    {
+      "name": "JWT_SECRET",
+      "readBy": [
+        "backend/config/db.js"
+      ],
+      "declaredInTemplate": false,
+      "source": "code"
+    }
+  ],
+  "topFindings": [
+    {
+      "type": "broken_import",
+      "severity": "high",
+      "path": "backend/routes/fees.js",
+      "title": "Broken import in backend/routes/fees.js"
+    },
+    {
+      "type": "env_undeclared",
+      "severity": "medium",
+      "path": "backend/config/db.js",
+      "title": "Undeclared environment variable JWT_SECRET in backend/config/db.js"
+    },
+    {
+      "type": "api_unmatched_call",
+      "severity": "medium",
+      "path": "frontend/src/pages/NoticePage.tsx",
+      "title": "Unmatched API call GET /api/notice/list in frontend/src/pages/NoticePage.tsx"
+    }
+  ],
+  "walkthrough": {
+    "isAiGenerated": false,
+    "headline": "demo-erp-sample Tour: Client-server web app (JavaScript)",
+    "narrativeMarkdown": "# demo-erp-sample Tour: Client-server web app (JavaScript)\n\n## What this project is made of\nThis project contains 16 code files plus 1 configuration file analysed across 2 language dialects:\n- **JavaScript**: 13 files (81.2%)\n- **TypeScript (TSX)**: 3 files (18.8%)\n\nDetected frameworks:\n- **Express** (Likely)\n- **React** (Likely)\n\nPrimary entrypoints:\n- `backend/server.js` (server)\n\nConfiguration templates:\n- `.env.example`\n\nArchitecture contains 5 modules (`fees`, `login`, `marks`, `notices`, `shared`) connected across 4 cross-module dependency links.\n\n## How a request travels\nTracing request journey for `GET /api/notices` (9 steps):\n\n1. **[client_component]** Client component `frontend/src/pages/NoticePage.tsx` triggers an HTTP call to `/api/notices`.\n2. **[api_endpoint]** API endpoint `GET /api/notices` matches the incoming request path.\n3. **[route_handler]** Route handler in `backend/routes/notices.js` receives and processes the request.\n4. **[server_mount]** Server application `backend/server.js` (mount) mounts the router (`server.js (app.use(\"/api/notices\", ...))`).\n5. **[service]** Business logic executes in service module `backend/services/noticeService.js`.\n6. **[model]** Entity schema and persistence logic defined in model `backend/models/Notice.js`.\n7. **[database]** Database connection client initialized in `backend/config/db.js`.\n8. **[config]** Configuration parameter `DB_URL` loaded from environment (as read by db.js).\n9. **[config]** Configuration parameter `JWT_SECRET` loaded from environment (as read by db.js).\n\nDatabase access detected via model `backend/models/Notice.js`: Model file found via static import. Queries are read, not run.\n\n## Patterns we detected / likely / could not decide\n### Confirmed Patterns (Detected)\n- **Client-server split**: Frontend and backend codebases coexist with static client-to-server API calls.\n- **Component-based UI**: User interface is structured into modular, reusable view components.\n- **Database model files**: Database model files encapsulate entity schemas and are consumed by backend services or routes.\n- **Dedicated service layer**: Business logic is encapsulated into dedicated service files separate from transport/routing.\n- **Environment configuration**: Environment variables or template configurations are present for externalized settings.\n- **Layered backend**: Backend code separates concerns across routes, services, and data models with full route-to-service-to-model import chain (backend/routes/notices.js -> backend/services/noticeService.js -> backend/models/Notice.js).\n- **REST route mounting**: Modular Express routers mount grouped HTTP endpoints under structured URL prefixes.\n- **Test files present**: Automated test files present with 1 source file(s) covered by static test imports.\n\n### Probable Patterns (Likely)\n- None\n\n### Inconclusive Signals (Unknown)\n- None\n\n## What needs attention\nKey findings requiring attention:\n- **High**: Broken import in backend/routes/fees.js\n- **Medium**: Undeclared environment variable JWT_SECRET in backend/config/db.js\n- **Medium**: Unmatched API call GET /api/notice/list in frontend/src/pages/NoticePage.tsx\n\nFound 2 broken or unmatched client calls:\n- `GET /api/notice/list` from `frontend/src/pages/NoticePage.tsx`: Unmatched API call: GET /api/notice/list called by frontend/src/pages/NoticePage.tsx (line 13) has no matching backend route handler\n- `Unresolved call (dynamic URL)` from `frontend/src/pages/Dynamic.tsx`: Dynamic or runtime-built URL in frontend/src/pages/Dynamic.tsx cannot be resolved to a static API endpoint\n\nTotal findings in static scan: 9 (1 high, 2 medium, 6 low).\n\nThis tour is an offline static reading of the codebase — read, not run.",
+    "whatWasNotChecked": [
+      "Code was not executed.",
+      "Runtime behaviour and live API responses were not observed.",
+      "Database contents and query results were not read.",
+      "Dynamic routes and non-literal URLs are labelled Unknown.",
+      "Only JavaScript/TypeScript is analysed."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# Litestream configuration template
+# Environment variables (${VAR}) are evaluated at runtime by Litestream.
+# Do NOT substitute secrets or hardcode values in this file.
+dbs:
+  - path: "${DB_PATH}"
+    replicas:
+      - type: "s3"
+        bucket: "${S3_BUCKET}"
+        endpoint: "${S3_ENDPOINT}"
+        region: "${S3_REGION}"
+        path: "${LITESTREAM_REPLICA_PATH}"
+        access-key-id: "${S3_ACCESS_KEY_ID}"
+        secret-access-key: "${S3_SECRET_ACCESS_KEY}"
+        snapshot-interval: "24h"
+        retention: "72h"
+

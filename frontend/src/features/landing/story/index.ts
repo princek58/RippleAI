@@ -1,0 +1,11 @@
+export { StoryScroller } from './StoryScroller.js';
+export { ChapterSection } from './ChapterSection.js';
+export { CentreLine } from './CentreLine.js';
+export { ChapterNumeral } from './ChapterNumeral.js';
+export { StoryCaptionBar } from './StoryCaptionBar.js';
+export { ChapterStage } from './ChapterStage.js';
+export { AnimatedHeading } from './AnimatedHeading.js';
+export { CHAPTERS, type Chapter } from './chapters.js';
+export { SmoothScrollProvider, getActiveLenis, ANCHOR_ALIASES } from './SmoothScrollProvider.js';
+export * from './storyMath.js';
+export * from './storyScrollRegistry.js';

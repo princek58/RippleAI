@@ -1,0 +1,7 @@
+{
+  "name": "fastify-app",
+  "scripts": {
+    "start": "node index.js"
+  }
+}
+

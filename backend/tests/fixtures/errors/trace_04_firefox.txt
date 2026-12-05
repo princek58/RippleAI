@@ -1,0 +1,3 @@
+fetchUserData@http://localhost:3000/src/services/userService.ts:55:12
+render@http://localhost:3000/src/pages/AdminPage.tsx:24:5
+@http://localhost:3000/src/main.tsx:10:1

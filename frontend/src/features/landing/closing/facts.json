@@ -1,0 +1,19 @@
+{
+  "checksCount": 6,
+  "checkNames": [
+    "circular_dependency",
+    "broken_import",
+    "isolated_file",
+    "env_undeclared",
+    "api_unmatched_call",
+    "secret_pattern"
+  ],
+  "levelsCount": 4,
+  "demoTotals": {
+    "files": 17,
+    "nodes": 30,
+    "edges": 25,
+    "unresolvedEdges": 3,
+    "findings": 9
+  }
+}

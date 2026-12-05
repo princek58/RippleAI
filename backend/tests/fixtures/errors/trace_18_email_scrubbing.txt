@@ -1,0 +1,2 @@
+Error: Failed to notify developer admin@ripple-ai.example.com about commit 4f5e6d7c8b9a0123456789abcdef0123456789ab
+    at notify (backend/services/mailService.ts:33:12)

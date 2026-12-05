@@ -1,0 +1,5 @@
+TypeError: Cannot read properties of undefined
+    at NoticePage (src/pages/NoticePage.tsx:13:22)
+
+ReferenceError: feeService is not defined
+    at fees (backend/routes/fees.js:10:5)

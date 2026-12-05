@@ -1,0 +1,34 @@
+{
+  "flask_app/app.py": {
+    "importsCount": 4,
+    "dynamicCount": 0,
+    "parseOk": true,
+    "firstImportModule": "os",
+    "hasModelsImport": true
+  },
+  "flask_app/views/users.py": {
+    "importsCount": 2,
+    "dynamicCount": 0,
+    "parseOk": true,
+    "hasRelativeImport": true,
+    "relativeLevel": 2
+  },
+  "circular_pkg/b.py": {
+    "importsCount": 1,
+    "isLazy": true
+  },
+  "fallbacks/sample.py": {
+    "hasTryImport": true,
+    "hasExceptImport": true,
+    "hasTypeCheckingImport": true,
+    "hasStarImport": true,
+    "dynamicImportsCount": 3
+  },
+  "broken_pkg/exceed_root.py": {
+    "level": 4,
+    "module": "nonexistent"
+  },
+  "broken_pkg/garbage.py": {
+    "parseOk": false
+  }
+}

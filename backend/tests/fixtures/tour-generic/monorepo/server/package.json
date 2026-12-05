@@ -1,0 +1,8 @@
+{
+  "name": "monorepo-server",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx src/index.ts"
+  }
+}
+

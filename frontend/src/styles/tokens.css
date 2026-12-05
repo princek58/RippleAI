@@ -1,0 +1,369 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  /* UI Brand Colours (never used for graph types or severity) */
+  --color-cream: #F6F6F1;
+  --color-forest: #0B3B2C;
+  --color-lime: #E3F57A;
+  --color-slate-green: #2B3F3A;
+  --color-near-black-green: #0F1B18;
+
+  color-scheme: light;
+
+  /* Semantic Theme Variables (Light Theme) */
+  --theme-bg: #F6F6F1;
+  --theme-surface: #FFFFFF;
+  --theme-surface-active: #EAEAE2;
+  --theme-text: #0F1B18;
+  --theme-text-muted: #2B3F3A;
+  --theme-border: #E2E8F0;
+  --theme-accent: #E3F57A;
+  --theme-primary: #0B3B2C;
+  --theme-primary-foreground: #F6F6F1;
+  --theme-nav-active-bg: #EAEAE2;
+  --theme-nav-active-text: #0F1B18;
+
+  /* Semantic Glow Tokens - Light Theme (clearly weaker than dark theme) */
+  --glow-primary: color-mix(in srgb, var(--color-lime) 18%, transparent);
+  --glow-impact: color-mix(in srgb, var(--severity-high) 12%, transparent);
+
+  /* Graph Node Types (distinct from brand green) */
+  --node-project: #2563EB;
+  --node-module: #2563EB;
+  --node-frontend: #0E7490;
+  --node-backend: #7C3AED;
+  --node-api: #06B6D4;
+  --node-database: #64748B;
+  --node-config: #D97706;
+  --node-test: #64748B;
+
+  /* Severity Colours - Light Theme (WCAG AA >= 4.5 on 10% tint over #FFFFFF and solid surface) */
+  --severity-critical: #B91C1C;
+  --severity-high: #9A3412;
+  --severity-medium: #854D0E;
+  --severity-low: #475569;
+  --severity-unknown: #4B5563;
+
+  /* Graph Edge Tokens - Light Theme (WCAG >= 3:1 against card surface) */
+  --edge-investigation-path: #C2410C;
+
+  /* Change Impact Tokens - Light Theme (WCAG >= 3:1 against surface) */
+  --impact-ring: #64748B;
+  --impact-proven: #0B3B2C;
+  --impact-possible: #B45309;
+
+  /* Most Affected Pill Tokens - Light Theme (WCAG AA >= 4.5:1) */
+  --pill-most-affected-bg: #9A3412;
+  --pill-most-affected-text: #FFFFFF;
+
+  /* Diff Viewer Tokens - Light Theme (WCAG AA >= 4.5) */
+  --diff-add-bg: #ECFDF5;
+  --diff-add-text: #065F46;
+  --diff-del-bg: #FEF2F2;
+  --diff-del-text: #991B1B;
+  --diff-line-number: #475569;
+  --diff-gutter-bg: #F1F5F9;
+
+  /* Chat Circle Tokens - Light Theme (contrast >= 3:1) */
+  --chat-circle-bg: #0B3B2C;
+  --chat-circle-fg: #F6F6F1;
+  --chat-circle-ring: #E3F57A;
+
+  /* Scan History Tokens - Light Theme (WCAG AA >= 4.5:1) */
+  --history-new: #2563EB;
+  --history-open: #475569;
+  --history-fixed: #0D7A57;
+  --history-regressed: #C2410C;
+
+  /* Typography */
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme='dark'],
+.dark {
+  color-scheme: dark;
+
+  /* Semantic Theme Variables (Dark Theme) */
+  --theme-bg: #0F1B18;
+  --theme-surface: #16261F;
+  --theme-surface-active: #243831;
+  --theme-text: #F8FAFC;
+  --theme-text-muted: #94A3B8;
+  --theme-border: #2B3F3A;
+  --theme-accent: #E3F57A;
+  --theme-primary: #E3F57A;
+  --theme-primary-foreground: #0F1B18;
+  --theme-nav-active-bg: #2B3F3A;
+  --theme-nav-active-text: #F8FAFC;
+
+  /* Semantic Glow Tokens - Dark Theme */
+  --glow-primary: color-mix(in srgb, var(--color-lime) 45%, transparent);
+  --glow-impact: color-mix(in srgb, var(--severity-high) 40%, transparent);
+
+  /* Severity Colours - Dark Theme (WCAG AA >= 4.5 on 10% tint over #16261F and solid surface) */
+  --severity-critical: #F87171;
+  --severity-high: #FB923C;
+  --severity-medium: #FACC15;
+  --severity-low: #CBD5E1;
+  --severity-unknown: #CBD5E1;
+
+  /* Graph Edge Tokens - Dark Theme (WCAG >= 3:1 against card surface) */
+  --edge-investigation-path: #FB923C;
+
+  /* Change Impact Tokens - Dark Theme (WCAG >= 3:1 against surface) */
+  --impact-ring: #94A3B8;
+  --impact-proven: #34D399;
+  --impact-possible: #FBBF24;
+
+  /* Most Affected Pill Tokens - Dark Theme (WCAG AA >= 4.5:1) */
+  --pill-most-affected-bg: #FB923C;
+  --pill-most-affected-text: #0F1B18;
+
+  /* Diff Viewer Tokens - Dark Theme (WCAG AA >= 4.5) */
+  --diff-add-bg: #0D382B;
+  --diff-add-text: #A7F3D0;
+  --diff-del-bg: #3B1219;
+  --diff-del-text: #FCA5A5;
+  --diff-line-number: #94A3B8;
+  --diff-gutter-bg: #1A2E26;
+
+  /* Chat Circle Tokens - Dark Theme (contrast >= 3:1) */
+  --chat-circle-bg: #E3F57A;
+  --chat-circle-fg: #0B3B2C;
+  --chat-circle-ring: #0B3B2C;
+
+  /* Scan History Tokens - Dark Theme (WCAG AA >= 4.5:1) */
+  --history-new: #60A5FA;
+  --history-open: #94A3B8;
+  --history-fixed: #34D399;
+  --history-regressed: #FB923C;
+}
+
+/* Native select & option elements styled with tokens for dark/light readability */
+select,
+option {
+  color-scheme: light;
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+[data-theme='dark'] select,
+.dark select,
+[data-theme='dark'] option,
+.dark option {
+  color-scheme: dark;
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+@keyframes drawUnderline {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-underline-draw {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+  animation: drawUnderline 0.9s ease-out forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-underline-draw {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+@keyframes chatRippleWave {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-chat-ripple-1 {
+  animation: chatRippleWave 1.2s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+.animate-chat-ripple-2 {
+  animation: chatRippleWave 1.2s cubic-bezier(0, 0, 0.2, 1) 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chat-ripple-1,
+  .animate-chat-ripple-2 {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* Print Specific Styles */
+@media print {
+  body,
+  html,
+  #printable-area,
+  .printable-component {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+
+
+/* Sleek dark-themed scrollbar for chat message container */
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Scrollbar hiding utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Page scroll padding for sticky header */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Scoped Dashboard Typography & Tokens (App Shell Only) */
+.app-shell,
+[data-app-shell="true"] {
+  font-family: var(--font-inter);
+}
+
+.app-shell h1,
+.app-shell .app-page-title {
+  font-family: var(--font-space-grotesk);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.app-shell h2,
+.app-shell h3,
+.app-shell .app-card-title {
+  font-family: var(--font-inter);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .app-shell h2,
+  .app-shell h3,
+  .app-shell .app-card-title {
+    font-size: 16px;
+  }
+}
+
+.app-shell p,
+.app-shell .app-body {
+  font-size: 14px;
+  line-height: 22px;
+  text-wrap: pretty;
+}
+
+.app-shell .app-secondary {
+  font-size: 13px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.app-shell .app-caption {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.app-shell .app-micro-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.app-shell .tabular-nums,
+.app-shell [data-tabular-nums] {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell code,
+.app-shell pre,
+.app-shell .font-mono,
+.app-shell .font-code {
+  font-family: var(--font-jetbrains-mono);
+  font-feature-settings: 'zero' 1;
+}
+
+/* Slim styled scrollbar for dashboard panes */
+.slim-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-border) transparent;
+}
+
+.slim-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.slim-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slim-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--theme-border);
+  border-radius: 9999px;
+}
+
+.slim-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--theme-text-muted);
+}
+
+

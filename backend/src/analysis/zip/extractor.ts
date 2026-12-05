@@ -1,0 +1,433 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { Transform, Writable } from 'node:stream';
+import yauzl from 'yauzl';
+import config, { type UploadLimits } from '../../config.js';
+import { ZipError, type ExtractResult, type ExtractedFile, type SkippedItem } from './types.js';
+import { isEnvFile, sanitizeEnvContent, detectLanguage } from './sanitizer.js';
+
+const IGNORED_DIRECTORIES = new Set([
+  'node_modules',
+  '.git',
+  'dist',
+  'build',
+  '.next',
+  '__pycache__',
+  'venv',
+  '.venv',
+  'site-packages',
+  '.tox',
+  '.mypy_cache',
+  '.pytest_cache',
+  '.eggs',
+]);
+
+function validateZipEntryPath(fileName: string): void {
+  // 1. Null byte injection
+  if (fileName.includes('\0')) {
+    throw new ZipError('ZIP_UNSAFE_PATH', 'Path contains null bytes');
+  }
+
+  // 2. Backslash tricks (ZIP spec requires forward slash '/')
+  if (fileName.includes('\\')) {
+    throw new ZipError('ZIP_UNSAFE_PATH', 'Path contains backslashes');
+  }
+
+  // 3. Absolute paths (POSIX)
+  if (fileName.startsWith('/')) {
+    throw new ZipError('ZIP_UNSAFE_PATH', 'Absolute paths are not allowed in ZIP');
+  }
+
+  // 4. Windows drive letters (e.g. C: or d:)
+  if (/^[a-zA-Z]:/.test(fileName)) {
+    throw new ZipError('ZIP_UNSAFE_PATH', 'Windows drive letters are not allowed in ZIP');
+  }
+
+  // 5. Path traversal (..)
+  const segments = fileName.split('/');
+  for (const seg of segments) {
+    if (seg === '..') {
+      throw new ZipError('ZIP_UNSAFE_PATH', 'Path traversal (..) is not allowed');
+    }
+  }
+}
+
+function isSymlink(entry: yauzl.Entry): boolean {
+  // In Unix zip entries, file mode is in the upper 16 bits of externalFileAttributes
+  const unixMode = (entry.externalFileAttributes >> 16) & 0o170000;
+  return unixMode === 0o120000;
+}
+
+function determineTopLevelStripPrefix(entries: yauzl.Entry[]): string {
+  const nonDirEntries = entries.filter((e) => !e.fileName.endsWith('/'));
+  if (nonDirEntries.length === 0) {
+    return '';
+  }
+
+  const topSegments = new Set<string>();
+  for (const entry of nonDirEntries) {
+    const parts = entry.fileName.split('/');
+    if (parts.length > 1) {
+      topSegments.add(parts[0]);
+    } else {
+      // Entry is at the root level, so no single top-level folder exists
+      return '';
+    }
+  }
+
+  if (topSegments.size === 1) {
+    return Array.from(topSegments)[0] + '/';
+  }
+
+  return '';
+}
+
+export interface ExtractOptions {
+  stripTopLevel?: boolean;
+}
+
+export async function extractZip(
+  zipPath: string,
+  destDir: string,
+  customLimits?: Partial<UploadLimits>,
+  options?: ExtractOptions
+): Promise<ExtractResult> {
+  const limits: UploadLimits = {
+    ...config.upload,
+    ...customLimits,
+  };
+
+  if (!fs.existsSync(zipPath)) {
+    throw new ZipError('ZIP_INVALID', 'ZIP file does not exist');
+  }
+
+  const stat = fs.statSync(zipPath);
+  if (stat.size === 0) {
+    throw new ZipError('ZIP_INVALID', 'ZIP file is empty');
+  }
+
+  // Check file size against maxZipSizeBytes
+  if (stat.size > limits.maxZipSizeBytes) {
+    throw new ZipError(
+      'ZIP_TOO_LARGE',
+      `ZIP file size (${stat.size} bytes) exceeds maximum limit (${limits.maxZipSizeBytes} bytes)`
+    );
+  }
+
+  let zipfile: yauzl.ZipFile | null = null;
+
+  try {
+    // Open ZIP file with yauzl
+    zipfile = await new Promise<yauzl.ZipFile>((resolve, reject) => {
+      yauzl.open(zipPath, { lazyEntries: true, autoClose: false }, (err, zf) => {
+        if (err || !zf) {
+          const msg = err ? err.message : 'Failed to open ZIP';
+          if (
+            msg.includes('relative path') ||
+            msg.includes('fileName') ||
+            msg.includes('..') ||
+            msg.includes('path')
+          ) {
+            return reject(new ZipError('ZIP_UNSAFE_PATH', msg));
+          }
+          return reject(new ZipError('ZIP_INVALID', msg));
+        }
+        resolve(zf);
+      });
+    });
+
+    // PASS 1: Read and validate all entries before extraction
+    const entries: yauzl.Entry[] = [];
+    const seenLowerPaths = new Set<string>();
+
+    await new Promise<void>((resolve, reject) => {
+      zipfile!.on('entry', (entry: yauzl.Entry) => {
+        try {
+          entries.push(entry);
+
+          // 1. Entry count check
+          if (entries.length > limits.maxFilesCount) {
+            return reject(
+              new ZipError(
+                'ZIP_TOO_MANY_FILES',
+                `ZIP contains too many files (exceeded ${limits.maxFilesCount})`
+              )
+            );
+          }
+
+          // 2. Validate path safety (traversal .., absolute paths, drive letters, null bytes)
+          validateZipEntryPath(entry.fileName);
+
+          // 3. Reject duplicate or case-colliding paths (for non-directory, non-symlink entries)
+          if (!entry.fileName.endsWith('/') && !isSymlink(entry)) {
+            const lower = entry.fileName.toLowerCase();
+            if (seenLowerPaths.has(lower)) {
+              return reject(
+                new ZipError(
+                  'ZIP_UNSAFE_PATH',
+                  `Duplicate or case-colliding path detected: ${entry.fileName}`
+                )
+              );
+            }
+            seenLowerPaths.add(lower);
+          }
+
+          zipfile!.readEntry();
+        } catch (validationErr) {
+          reject(validationErr);
+        }
+      });
+
+      zipfile!.on('end', () => resolve());
+      zipfile!.on('error', (err) => {
+        const msg = err ? err.message : 'ZIP read error';
+        if (
+          msg.includes('relative path') ||
+          msg.includes('fileName') ||
+          msg.includes('..') ||
+          msg.includes('path')
+        ) {
+          return reject(new ZipError('ZIP_UNSAFE_PATH', msg));
+        }
+        reject(new ZipError('ZIP_INVALID', msg));
+      });
+
+      // Start reading entries
+      zipfile!.readEntry();
+    });
+
+    // PASS 2: Extraction
+    const stripTopLevel = options?.stripTopLevel ?? true;
+    const stripPrefix = stripTopLevel ? determineTopLevelStripPrefix(entries) : '';
+
+    // Prepare clean destination directory
+    if (fs.existsSync(destDir)) {
+      fs.rmSync(destDir, { recursive: true, force: true });
+    }
+    fs.mkdirSync(destDir, { recursive: true });
+    const resolvedDestDir = path.resolve(destDir);
+    const createdDirs = new Set<string>();
+    createdDirs.add(resolvedDestDir);
+
+    const extractedFiles: ExtractedFile[] = [];
+    const skippedItems: SkippedItem[] = [];
+    let totalRealBytes = 0;
+
+    for (const entry of entries) {
+      if (entry.fileName.endsWith('/')) {
+        continue;
+      }
+
+      let relPath = entry.fileName;
+      if (stripPrefix && relPath.startsWith(stripPrefix)) {
+        relPath = relPath.slice(stripPrefix.length);
+      }
+
+      if (!relPath) {
+        continue;
+      }
+
+      // Check if entry is a symlink: skip it entirely (never created, never followed, never read)
+      if (isSymlink(entry)) {
+        skippedItems.push({ path: relPath, reason: 'SYMLINK' });
+        continue;
+      }
+
+      // Check if file is inside an ignored directory
+      const segments = relPath.split('/');
+      const isIgnored = segments.some((seg) => IGNORED_DIRECTORIES.has(seg));
+      if (isIgnored) {
+        skippedItems.push({ path: relPath, reason: 'IGNORED_DIRECTORY' });
+        continue;
+      }
+
+      if (relPath.endsWith('.pyi')) {
+        skippedItems.push({ path: relPath, reason: 'IGNORED_EXTENSION' });
+        continue;
+      }
+
+      // Check declared uncompressed size against per-file limit
+      if (entry.uncompressedSize > limits.maxSingleFileSizeBytes) {
+        skippedItems.push({
+          path: relPath,
+          reason: `FILE_TOO_LARGE (${entry.uncompressedSize} > ${limits.maxSingleFileSizeBytes})`,
+        });
+        continue;
+      }
+
+      // Check destination path safety with path.resolve
+      const targetPath = path.resolve(destDir, relPath);
+      if (!targetPath.startsWith(resolvedDestDir + path.sep)) {
+        throw new ZipError(
+          'ZIP_UNSAFE_PATH',
+          `Path escapes destination directory: ${relPath}`
+        );
+      }
+
+      // Ensure target directory exists
+      const targetDir = path.dirname(targetPath);
+      if (!createdDirs.has(targetDir)) {
+        fs.mkdirSync(targetDir, { recursive: true });
+        createdDirs.add(targetDir);
+      }
+
+      // Open read stream for entry
+      const readStream = await new Promise<any>((resolve, reject) => {
+        // Set validateEntrySizes: false to allow our real-byte counter to handle lying headers
+        (zipfile as any).openReadStream(
+          entry,
+          { validateEntrySizes: false },
+          (err: Error | null, stream: any) => {
+            if (err || !stream) {
+              return reject(
+                new ZipError(
+                  'ZIP_INVALID',
+                  err ? err.message : `Failed to read stream for ${relPath}`
+                )
+              );
+            }
+            resolve(stream);
+          }
+        );
+      });
+
+      let fileRealBytes = 0;
+      const meter = new Transform({
+        transform(chunk: Buffer, _encoding, callback) {
+          fileRealBytes += chunk.length;
+          totalRealBytes += chunk.length;
+
+          // 1. Real single-file size check (prevents lying headers)
+          if (fileRealBytes > limits.maxSingleFileSizeBytes) {
+            return callback(
+              new ZipError(
+                'ZIP_TOO_LARGE',
+                `Streamed file ${relPath} exceeded single file limit (${limits.maxSingleFileSizeBytes} bytes)`
+              )
+            );
+          }
+
+          // 2. Real total uncompressed size check
+          if (totalRealBytes > limits.maxUncompressedSizeBytes) {
+            return callback(
+              new ZipError(
+                'ZIP_TOO_LARGE',
+                `Total uncompressed bytes exceeded limit (${limits.maxUncompressedSizeBytes} bytes)`
+              )
+            );
+          }
+
+          // 3. Real compression ratio check (zip bomb)
+          // Apply only after at least 1 MB has been decompressed for this entry
+          // to avoid rejecting small, legit, highly-compressible files.
+          const MIN_BYTES_FOR_RATIO_CHECK = 1024 * 1024; // 1 MB
+          if (entry.compressedSize > 0 && fileRealBytes >= MIN_BYTES_FOR_RATIO_CHECK) {
+            const ratio = fileRealBytes / entry.compressedSize;
+            if (ratio > limits.maxCompressionRatio) {
+              return callback(
+                new ZipError(
+                  'ZIP_BOMB',
+                  `Zip bomb ratio exceeded for ${relPath}: ${ratio.toFixed(1)}:1 > ${limits.maxCompressionRatio}:1`
+                )
+              );
+            }
+          }
+
+          callback(null, chunk);
+        },
+      });
+
+      const isSensitive = isEnvFile(relPath);
+
+      if (isSensitive) {
+        // Buffer sensitive env file in memory for sanitization
+        const chunks: Buffer[] = [];
+        const collector = new Writable({
+          write(chunk: Buffer, _encoding, callback) {
+            chunks.push(chunk);
+            callback();
+          },
+        });
+
+        try {
+          await pipeline(readStream, meter, collector);
+        } catch (streamErr: any) {
+          if (streamErr instanceof ZipError) throw streamErr;
+          const msg = streamErr ? streamErr.message : 'Stream read error';
+          if (msg.includes('too many bytes') || msg.includes('size mismatch')) {
+            throw new ZipError('ZIP_TOO_LARGE', msg);
+          }
+          throw new ZipError('ZIP_INVALID', msg);
+        }
+
+        const rawContent = Buffer.concat(chunks).toString('utf-8');
+        const sanitized = sanitizeEnvContent(rawContent);
+        fs.writeFileSync(targetPath, sanitized, 'utf-8');
+        const writtenSize = Buffer.byteLength(sanitized, 'utf-8');
+
+        extractedFiles.push({
+          path: relPath,
+          size: writtenSize,
+          language: 'Environment',
+          sensitive: true,
+        });
+      } else {
+        // Stream directly to file on disk using pipeline for safe descriptor cleanup
+        const writeStream = fs.createWriteStream(targetPath);
+        try {
+          await pipeline(readStream, meter, writeStream);
+        } catch (streamErr: any) {
+          if (streamErr instanceof ZipError) throw streamErr;
+          const msg = streamErr ? streamErr.message : 'Stream write error';
+          if (msg.includes('too many bytes') || msg.includes('size mismatch')) {
+            throw new ZipError('ZIP_TOO_LARGE', msg);
+          }
+          throw new ZipError('ZIP_INVALID', msg);
+        }
+
+        extractedFiles.push({
+          path: relPath,
+          size: fileRealBytes,
+          language: detectLanguage(relPath),
+          sensitive: false,
+        });
+      }
+    }
+
+    const symlinksSkippedCount = skippedItems.filter((item) => item.reason === 'SYMLINK').length;
+
+    return {
+      files: extractedFiles,
+      skipped: skippedItems,
+      totalEntries: entries.length,
+      extractedCount: extractedFiles.length,
+      skippedCount: skippedItems.length,
+      symlinksSkippedCount,
+      totalBytes: totalRealBytes,
+    };
+  } catch (err) {
+    // On any failure, delete partial extraction and leave nothing behind
+    if (fs.existsSync(destDir)) {
+      try {
+        fs.rmSync(destDir, { recursive: true, force: true });
+      } catch {
+        // Ignore cleanup error if directory is already gone
+      }
+    }
+
+    if (err instanceof ZipError) {
+      throw err;
+    }
+
+    throw new ZipError('ZIP_INVALID', err instanceof Error ? err.message : 'ZIP extraction failed');
+  } finally {
+    if (zipfile) {
+      try {
+        zipfile.close();
+      } catch {
+        // Zipfile already closed
+      }
+    }
+  }
+}

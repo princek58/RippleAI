@@ -1,0 +1,6 @@
+# Proposed Cloudflare Pages _redirects (copy to frontend/public/_redirects before deploying to Cloudflare Pages)
+# Replace YOUR-RENDER-SERVICE with your actual Render service hostname.
+# Order matters: /api/* proxy must appear before the SPA fallback.
+
+/api/*  https://YOUR-RENDER-SERVICE.onrender.com/api/:splat  200
+/*      /index.html                                           200

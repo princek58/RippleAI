@@ -1,0 +1,5 @@
+TypeError: Cannot read properties of undefined (reading 'title')
+    at NoticePage (C:/RippleAI/frontend/src/pages/NoticePage.tsx:13:22)
+    at renderWithHooks (C:/RippleAI/node_modules/react-dom/cjs/react-dom.development.js:15486:18)
+    at mountIndeterminateComponent (C:/RippleAI/node_modules/react-dom/cjs/react-dom.development.js:20103:13)
+    at Module._compile (node:internal/modules/cjs/loader:1256:14)

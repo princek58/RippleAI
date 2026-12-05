@@ -1,0 +1,162 @@
+{
+  "summary": {
+    "fileCount": 18,
+    "totalNodes": 40,
+    "totalEdges": 43,
+    "totalFindings": 2,
+    "totalRoutes": 12
+  },
+  "zip": {
+    "path": "samples/python-web-demo-sample.zip",
+    "sha256": "2e8f97bc8517994f1db0c340540e390548938fa1bd7dabcc7728214ac975ad39",
+    "size": 3981
+  },
+  "nodesByType": {
+    "project": 1,
+    "module": 7,
+    "backend": 13,
+    "frontend": 2,
+    "config": 5,
+    "api": 12
+  },
+  "modules": [
+    "catalog",
+    "routes",
+    "routers",
+    "scripts",
+    "shared",
+    "src",
+    "webdemo"
+  ],
+  "routesByFramework": {
+    "flask": 6,
+    "fastapi": 3,
+    "django": 3
+  },
+  "apiCalls": {
+    "total": 5,
+    "matched": 3,
+    "unmatched": 2,
+    "wrongMethod": 1,
+    "missingPath": 1
+  },
+  "findingsByRule": {
+    "api_unmatched_call": 2,
+    "broken_import": 0,
+    "circular_dependency": 0,
+    "env_undeclared": 0,
+    "isolated_file": 0,
+    "secret_pattern": 0
+  },
+  "findingsBySeverity": {
+    "high": 0,
+    "medium": 2,
+    "low": 0
+  },
+  "expectedFindings": [
+    {
+      "rule_id": "api_unmatched_call",
+      "severity": "medium",
+      "confidence": "likely",
+      "method": "DELETE",
+      "url": "/health",
+      "file": "src/api.js",
+      "reason": "wrong_method"
+    },
+    {
+      "rule_id": "api_unmatched_call",
+      "severity": "medium",
+      "confidence": "likely",
+      "method": "GET",
+      "url": "/api/v1/missing",
+      "file": "src/api.js",
+      "reason": "missing_path"
+    }
+  ],
+  "expectedRoutes": [
+    {
+      "framework": "flask",
+      "method": "GET",
+      "path": "/health",
+      "file": "app.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "flask",
+      "method": "GET",
+      "path": "/status",
+      "file": "app.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "flask",
+      "method": "GET",
+      "path": "/api/v1/items",
+      "file": "routes/items.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "flask",
+      "method": "GET",
+      "path": "/api/v1/items/:item_id",
+      "file": "routes/items.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "flask",
+      "method": "POST",
+      "path": "/api/v1/items",
+      "file": "routes/items.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "flask",
+      "method": "DELETE",
+      "path": "/api/v1/items/:item_id",
+      "file": "routes/items.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "fastapi",
+      "method": "GET",
+      "path": "/api/v2/users",
+      "file": "routers/users.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "fastapi",
+      "method": "POST",
+      "path": "/api/v2/users",
+      "file": "routers/users.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "fastapi",
+      "method": "GET",
+      "path": "/api/v2/users/:user_id",
+      "file": "routers/users.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "django",
+      "method": "ANY",
+      "path": "/admin",
+      "file": "webdemo/urls.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "django",
+      "method": "ANY",
+      "path": "/catalog",
+      "file": "catalog/urls.py",
+      "prefixResolved": true
+    },
+    {
+      "framework": "django",
+      "method": "ANY",
+      "path": "/catalog/products/:id",
+      "file": "catalog/urls.py",
+      "prefixResolved": true
+    }
+  ]
+}

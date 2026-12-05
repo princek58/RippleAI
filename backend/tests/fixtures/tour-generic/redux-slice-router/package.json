@@ -1,0 +1,7 @@
+{
+  "name": "redux-slice-router-fixture",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

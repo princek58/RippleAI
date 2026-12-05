@@ -1,0 +1,4 @@
+Error: Evaluation failed
+    at new Service (src/services/Service.ts:12:3)
+    at Object.<anonymous> (src/index.js:5:1)
+    at eval (eval at <anonymous> (src/eval.js:10:5), <anonymous>:1:1)

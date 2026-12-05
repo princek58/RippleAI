@@ -1,0 +1,202 @@
+{
+  "fees": {
+    "module": {
+      "id": "8da41536-9e89-4dce-95de-90010da6e159",
+      "label": "fees",
+      "fileCount": 1
+    },
+    "rounds": [],
+    "possible": [],
+    "totals": {
+      "modules": 0,
+      "files": 0
+    },
+    "direction": "Modules that depend on fees (downstream blast radius)"
+  },
+  "login": {
+    "module": {
+      "id": "8950b358-d1bc-4184-94dd-f29e3698d0e8",
+      "label": "login",
+      "fileCount": 1
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "modules": [
+          {
+            "id": "1c56b393-176f-4853-8ef5-ce65933445e3",
+            "label": "shared",
+            "fileCount": 7,
+            "evidence": [
+              {
+                "dependentPath": "backend/server.js",
+                "dependencyPath": "backend/routes/login.js",
+                "relation": "imports",
+                "line": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "modules": [
+          {
+            "id": "601170fe-7922-4d28-a440-9258e1fd83e0",
+            "label": "notices",
+            "fileCount": 5,
+            "evidence": [
+              {
+                "dependentPath": "backend/models/Notice.js",
+                "dependencyPath": "backend/config/db.js",
+                "relation": "imports",
+                "line": 1
+              },
+              {
+                "dependentPath": "backend/services/noticeService.js",
+                "dependencyPath": "backend/utils/helpers.js",
+                "relation": "imports",
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "possible": [],
+    "totals": {
+      "modules": 2,
+      "files": 12
+    },
+    "direction": "Modules that depend on login (downstream blast radius)"
+  },
+  "marks": {
+    "module": {
+      "id": "b098854a-8931-4a38-824c-1bdff7f6cb60",
+      "label": "marks",
+      "fileCount": 3
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "modules": [
+          {
+            "id": "1c56b393-176f-4853-8ef5-ce65933445e3",
+            "label": "shared",
+            "fileCount": 7,
+            "evidence": [
+              {
+                "dependentPath": "backend/server.js",
+                "dependencyPath": "backend/routes/marks.js",
+                "relation": "imports",
+                "line": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "modules": [
+          {
+            "id": "601170fe-7922-4d28-a440-9258e1fd83e0",
+            "label": "notices",
+            "fileCount": 5,
+            "evidence": [
+              {
+                "dependentPath": "backend/models/Notice.js",
+                "dependencyPath": "backend/config/db.js",
+                "relation": "imports",
+                "line": 1
+              },
+              {
+                "dependentPath": "backend/services/noticeService.js",
+                "dependencyPath": "backend/utils/helpers.js",
+                "relation": "imports",
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "possible": [],
+    "totals": {
+      "modules": 2,
+      "files": 12
+    },
+    "direction": "Modules that depend on marks (downstream blast radius)"
+  },
+  "notices": {
+    "module": {
+      "id": "601170fe-7922-4d28-a440-9258e1fd83e0",
+      "label": "notices",
+      "fileCount": 5
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "modules": [
+          {
+            "id": "1c56b393-176f-4853-8ef5-ce65933445e3",
+            "label": "shared",
+            "fileCount": 7,
+            "evidence": [
+              {
+                "dependentPath": "backend/server.js",
+                "dependencyPath": "backend/routes/notices.js",
+                "relation": "imports",
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "possible": [],
+    "totals": {
+      "modules": 1,
+      "files": 7
+    },
+    "direction": "Modules that depend on notices (downstream blast radius)"
+  },
+  "shared": {
+    "module": {
+      "id": "1c56b393-176f-4853-8ef5-ce65933445e3",
+      "label": "shared",
+      "fileCount": 7
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "modules": [
+          {
+            "id": "601170fe-7922-4d28-a440-9258e1fd83e0",
+            "label": "notices",
+            "fileCount": 5,
+            "evidence": [
+              {
+                "dependentPath": "backend/models/Notice.js",
+                "dependencyPath": "backend/config/db.js",
+                "relation": "imports",
+                "line": 1
+              },
+              {
+                "dependentPath": "backend/services/noticeService.js",
+                "dependencyPath": "backend/utils/helpers.js",
+                "relation": "imports",
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "possible": [],
+    "totals": {
+      "modules": 1,
+      "files": 5
+    },
+    "direction": "Modules that depend on shared (downstream blast radius)"
+  }
+}

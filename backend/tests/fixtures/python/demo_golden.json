@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "fileCount": 17,
+    "totalNodes": 26,
+    "totalEdges": 27,
+    "totalFindings": 4
+  },
+  "nodesByType": {
+    "project": 1,
+    "module": 6,
+    "backend": 13,
+    "test": 1,
+    "config": 5
+  },
+  "modules": [
+    "models",
+    "routes",
+    "scripts",
+    "services",
+    "shared",
+    "utils"
+  ],
+  "edgesByStatus": {
+    "resolved": 26,
+    "unresolved": 1
+  },
+  "edgesByRelation": {
+    "imports": 23,
+    "reads": 3,
+    "tests": 1
+  },
+  "findingsByRule": {
+    "broken_import": 1,
+    "circular_dependency": 1,
+    "env_undeclared": 1,
+    "isolated_file": 1
+  },
+  "findingsBySeverity": {
+    "high": 1,
+    "medium": 1,
+    "low": 2
+  },
+  "expectedFindings": [
+    {
+      "rule_id": "broken_import",
+      "severity": "high",
+      "confidence": "likely",
+      "file": "routes/orders.py",
+      "specifier": "..services.invoice"
+    },
+    {
+      "rule_id": "circular_dependency",
+      "severity": "low",
+      "confidence": "confirmed",
+      "cycle": ["utils/a.py", "utils/b.py"]
+    },
+    {
+      "rule_id": "env_undeclared",
+      "severity": "medium",
+      "confidence": "likely",
+      "envVar": "SECRET_KEY",
+      "file": "config.py"
+    },
+    {
+      "rule_id": "isolated_file",
+      "severity": "low",
+      "confidence": "hypothesis",
+      "file": "services/legacy_report.py"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "public-server",
+  "scripts": {
+    "start": "node index.js"
+  }
+}
+

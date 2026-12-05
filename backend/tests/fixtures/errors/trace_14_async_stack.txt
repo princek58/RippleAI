@@ -1,0 +1,4 @@
+Error: Network failure
+    at async fetchNotices (frontend/src/pages/NoticePage.tsx:30:15)
+    at async Promise.all (index 0)
+    at async loadDashboard (frontend/src/App.tsx:50:5)

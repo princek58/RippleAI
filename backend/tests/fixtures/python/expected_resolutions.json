@@ -1,0 +1,45 @@
+{
+  "flask_app/app.py:os": {
+    "status": "stdlib",
+    "targetPath": null
+  },
+  "flask_app/app.py:flask": {
+    "status": "external_declared",
+    "targetPath": null
+  },
+  "flask_app/app.py:models": {
+    "status": "resolved",
+    "targetPath": "models.py",
+    "symbolOnly": true
+  },
+  "flask_app/app.py:views.users": {
+    "status": "resolved",
+    "targetPath": "views/users.py",
+    "symbolOnly": true
+  },
+  "flask_app/views/users.py:..models": {
+    "status": "resolved",
+    "targetPath": "models.py",
+    "symbolOnly": true
+  },
+  "circular_pkg/a.py:b": {
+    "status": "resolved",
+    "targetPath": "circular_pkg/b.py"
+  },
+  "circular_pkg/b.py:a": {
+    "status": "resolved",
+    "targetPath": "circular_pkg/a.py"
+  },
+  "fallbacks/sample.py:ujson": {
+    "status": "possible"
+  },
+  "fallbacks/sample.py:heavy_typing_module": {
+    "status": "possible"
+  },
+  "broken_pkg/exceed_root.py:....nonexistent": {
+    "status": "unresolved"
+  },
+  "broken_pkg/missing_submodule.py:.missing_file": {
+    "status": "unresolved"
+  }
+}
