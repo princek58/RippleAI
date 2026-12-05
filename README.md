@@ -28,6 +28,8 @@ Static dependency mapping, architectural health checks, blast-radius impact anal
 npm install
 ```
 
+> **Windows note:** `better-sqlite3` (`13.0.3`, which sets `engines.node >= 22` in its package metadata; root `package.json` sets no `engines` field) requires either prebuilt binaries or Visual Studio with the "Desktop development with C++" workload (`node-gyp`). A currently supported Node.js LTS release (`22 LTS`, matching `>=22`) is recommended so `npm install` / `npm ci` uses prebuilt binaries instead of compiling from source.
+
 ### 2. Run Locally (Development)
 Start backend (`:4000`) and frontend (`:3000`) in separate terminals:
 ```bash
