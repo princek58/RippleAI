@@ -9,8 +9,9 @@ dbs:
         endpoint: "${S3_ENDPOINT}"
         region: "${S3_REGION}"
         path: "${LITESTREAM_REPLICA_PATH}"
-        access-key-id: "${S3_ACCESS_KEY_ID}"
-        secret-access-key: "${S3_SECRET_ACCESS_KEY}"
+        access-key-id: "${LITESTREAM_ACCESS_KEY_ID}"
+        secret-access-key: "${LITESTREAM_SECRET_ACCESS_KEY}"
+        sync-interval: "1s"
         snapshot-interval: "24h"
         retention: "72h"
 

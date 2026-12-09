@@ -1,0 +1,79 @@
+# Proposed Render Blueprint (reference copy; root render.yaml is kept unchanged)
+# Dashboard changes required on Render:
+#   1) Build Command -> npm ci && sh scripts/install-litestream.sh && npm run build
+#   2) Start Command -> sh scripts/render-start.sh
+
+services:
+  - type: web
+    name: ripple-ai-backend
+    runtime: node
+    plan: free
+    numInstances: 1
+    buildCommand: npm ci && sh scripts/install-litestream.sh && npm run build
+    startCommand: sh scripts/render-start.sh
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DB_PATH
+        value: ./backend/data/ripple.db
+      - key: STORAGE_DRIVER
+        value: s3
+      - key: STORAGE_PATH
+        value: ./backend/storage
+      - key: TEMP_STORAGE_PATH
+        value: ./backend/storage/tmp
+      - key: LITESTREAM_ENABLED
+        value: "false"
+      - key: LITESTREAM_VERSION
+        value: "0.3.13"
+      - key: LITESTREAM_SHA256
+        sync: false
+      - key: LITESTREAM_REPLICA_PATH
+        value: litestream/ripple.db
+      - key: ACCOUNTS_ENFORCED
+        value: "true"
+      - key: SIGNUP_ENABLED
+        value: "true"
+      - key: EMAIL_REQUIRED_AT_SIGNUP
+        value: "true"
+      - key: DISPOSABLE_EMAIL_BLOCK
+        value: "true"
+      - key: QUOTAS_ENABLED
+        value: "true"
+      - key: MAX_PROJECTS_PER_USER
+        value: "5"
+      - key: AI_QUESTIONS_PER_HOUR_PER_USER
+        value: "20"
+      - key: MAIL_DRIVER
+        value: brevo
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false
+      - key: APP_SESSION_SECRET
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_PREFIX
+        value: prod/
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
