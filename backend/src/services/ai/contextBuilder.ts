@@ -6,6 +6,9 @@ import { FindingsRepository } from '../../db/findingsRepository.js';
 import { GraphRepository } from '../../db/graphRepository.js';
 
 import { PRIVATE_KEY_PATTERN, CLOUD_KEY_PATTERN } from '../../checks/secret_pattern.js';
+import { formatCompactProductKnowledge } from '../knowledge/productKnowledge.js';
+
+export const KNOWLEDGE_CONTEXT_MAX_CHARS = 1400;
 
 export interface FindingContext {
   findingId: string;
@@ -499,8 +502,14 @@ export function buildScreenContext(
   params: BuildContextParams,
   shareCode: boolean
 ): string {
-  if (params.screen === 'landing' || params.screen === 'general') {
+  const knowledgeBlock = formatCompactProductKnowledge(KNOWLEDGE_CONTEXT_MAX_CHARS);
+
+  if (params.screen === 'landing') {
     return '';
+  }
+
+  if (params.screen === 'general') {
+    return knowledgeBlock;
   }
 
   const lastScan = db
@@ -508,7 +517,7 @@ export function buildScreenContext(
     .get(projectId) as any;
 
   if (!lastScan) {
-    return 'This project has not been scanned yet.';
+    return `This project has not been scanned yet.\n\n${knowledgeBlock}`.slice(0, MAX_CONTEXT_CHARS);
   }
 
   const scanId = lastScan.id;
@@ -799,5 +808,8 @@ export function buildScreenContext(
     }
   }
 
-  return lines.join('\n').slice(0, MAX_CONTEXT_CHARS);
+  const suffix = `\n\n${knowledgeBlock}`;
+  const projectBudget = Math.max(0, MAX_CONTEXT_CHARS - suffix.length);
+  const projectText = lines.join('\n').slice(0, projectBudget);
+  return `${projectText}${suffix}`.slice(0, MAX_CONTEXT_CHARS);
 }

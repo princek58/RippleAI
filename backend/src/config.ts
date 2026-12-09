@@ -199,4 +199,28 @@ export const config = {
   },
 };
 
+export interface FeatureFlagDescriptor {
+  name: string;
+  defaultValue: string;
+  purpose: string;
+}
+
+export const REGISTERED_FEATURE_FLAGS: FeatureFlagDescriptor[] = [
+  { name: 'ACCOUNTS_ENFORCED', defaultValue: 'false', purpose: 'Require login and per-user project ownership' },
+  { name: 'SIGNUP_ENABLED', defaultValue: 'true', purpose: 'Allow new account registration' },
+  { name: 'EMAIL_REQUIRED_AT_SIGNUP', defaultValue: 'true', purpose: 'Require confirmed email for mutations and AI chat' },
+  { name: 'DISPOSABLE_EMAIL_BLOCK', defaultValue: 'true', purpose: 'Reject disposable email domains during signup' },
+  { name: 'TRUST_PROXY', defaultValue: 'false', purpose: 'Trust X-Forwarded-* proxy headers on Render/Cloudflare' },
+  { name: 'STORAGE_DRIVER', defaultValue: 'local', purpose: 'Select local disk or s3 remote object storage' },
+  { name: 'PYTHON_ANALYSIS', defaultValue: 'true', purpose: 'Enable Python AST, import, env, and web-route analysis' },
+  { name: 'MODULE_RULE_GENERIC', defaultValue: 'true', purpose: 'Group non-ERP codebases into directory modules' },
+  { name: 'HYGIENE_CHECKS', defaultValue: 'true', purpose: 'Run dependency, lockfile, CI, and Dockerfile hygiene checks' },
+  { name: 'RESPONSE_SHAPE_CHECK', defaultValue: 'true', purpose: 'Check frontend JSON property reads against Express handlers' },
+  { name: 'DOCS_GEN', defaultValue: 'true', purpose: 'Enable offline README/API/ENV project documentation drafts' },
+  { name: 'QUOTAS_ENABLED', defaultValue: 'false', purpose: 'Enforce per-user project and hourly AI chat limits' },
+  { name: 'MAX_PROJECTS_PER_USER', defaultValue: '5', purpose: 'Maximum private non-sample projects per regular user' },
+  { name: 'AI_QUESTIONS_PER_HOUR_PER_USER', defaultValue: '20', purpose: 'Hourly AI chat limit per regular user' },
+  { name: 'LITESTREAM_ENABLED', defaultValue: 'false', purpose: 'Restore and replicate SQLite WAL to S3/B2 via Litestream' },
+];
+
 export default config;

@@ -84,6 +84,42 @@ export const HYGIENE_CHECKS: Array<{ name: string; fn: (context: CheckContext) =
   { name: 'test_script_missing', fn: checkTestScriptMissing },
 ];
 
+export interface RegisteredRuleInfo {
+  id: string;
+  category: 'core' | 'hygiene' | 'contracts';
+  title: string;
+  severity: string;
+  confidence: string;
+}
+
+export const REGISTERED_RULES: RegisteredRuleInfo[] = [
+  { id: 'circular_dependency', category: 'core', title: 'Circular Dependency', severity: 'low', confidence: 'confirmed' },
+  { id: 'broken_import', category: 'core', title: 'Broken Import', severity: 'high', confidence: 'confirmed' },
+  { id: 'isolated_file', category: 'core', title: 'Isolated File', severity: 'low', confidence: 'hypothesis' },
+  { id: 'env_undeclared', category: 'core', title: 'Undeclared Environment Variable', severity: 'medium', confidence: 'hypothesis' },
+  { id: 'api_unmatched_call', category: 'core', title: 'Unmatched API Call', severity: 'medium', confidence: 'likely' },
+  { id: 'secret_pattern', category: 'core', title: 'Hardcoded Secret Pattern', severity: 'high', confidence: 'likely' },
+  { id: 'api_response_shape', category: 'contracts', title: 'API Response-Shape Mismatch', severity: 'low', confidence: 'hypothesis' },
+  { id: 'dep_unused', category: 'hygiene', title: 'Unused Dependency', severity: 'low', confidence: 'hypothesis' },
+  { id: 'dep_missing', category: 'hygiene', title: 'Missing Dependency', severity: 'low', confidence: 'hypothesis' },
+  { id: 'dep_risky_version', category: 'hygiene', title: 'Risky Dependency Version Range', severity: 'low', confidence: 'hypothesis' },
+  { id: 'lockfile_missing', category: 'hygiene', title: 'Missing Lockfile', severity: 'low', confidence: 'hypothesis' },
+  { id: 'engines_missing', category: 'hygiene', title: 'Missing Node Engines Field', severity: 'low', confidence: 'hypothesis' },
+  { id: 'ci_missing', category: 'hygiene', title: 'Missing CI Workflow', severity: 'low', confidence: 'hypothesis' },
+  { id: 'ci_no_tests', category: 'hygiene', title: 'CI Workflow Has No Test Step', severity: 'low', confidence: 'hypothesis' },
+  { id: 'ci_secret_inline', category: 'hygiene', title: 'Secret Literal in CI Workflow', severity: 'low', confidence: 'hypothesis' },
+  { id: 'docker_latest', category: 'hygiene', title: 'Dockerfile Uses :latest Tag', severity: 'low', confidence: 'hypothesis' },
+  { id: 'test_script_missing', category: 'hygiene', title: 'Missing Package Test Script', severity: 'low', confidence: 'hypothesis' },
+];
+
+export function getAllCheckRuleNames(): string[] {
+  return [
+    ...CORE_CHECKS.map((c) => c.name),
+    ...HYGIENE_CHECKS.map((c) => c.name),
+    'api_response_shape',
+  ];
+}
+
 const MAX_FINDINGS_PER_RULE = 100;
 
 export function runAllChecks(context: CheckContext): RunChecksResult {

@@ -9,6 +9,11 @@
  */
 import type { ChatLang, ContextIds } from './types.js';
 import { getHowToFix } from '../investigations/howToFix.js';
+import {
+  matchProductKnowledge,
+  formatProductKnowledgeAnswer,
+  getProductKnowledgeFallback,
+} from '../../../../backend/src/services/knowledge/knowledgeEntries.js';
 
 export interface GlossaryEntry {
   id: string;
@@ -535,12 +540,9 @@ export function matchGlossaryEntries(question: string): GlossaryEntry[] {
 }
 
 export function hasGlossaryMatch(question: string): boolean {
-  return matchGlossaryEntries(question).length > 0;
+  return matchGlossaryEntries(question).length > 0 || matchProductKnowledge(question) !== null;
 }
 
-/**
- * Format a single glossary entry into human-readable plain text.
- */
 function formatEntry(entry: GlossaryEntry, lang: ChatLang): string {
   const label = lang === 'hi' ? entry.labelHi : entry.label;
   const meaning = lang === 'hi' ? entry.meaningHi : entry.meaning;
@@ -548,14 +550,28 @@ function formatEntry(entry: GlossaryEntry, lang: ChatLang): string {
   return `${label}: ${meaning}\nExample: ${example}`;
 }
 
+const GENERIC_GLOSSARY_IDS = new Set([
+  'module',
+  'route',
+  'api_endpoint',
+  'environment_variable',
+  'impact',
+  'tests',
+  'fixes',
+  'reports',
+  'graph',
+  'overview',
+  'scan',
+]);
+
 /**
  * offlineAnswer – returns a plain-text offline answer.
  * Never claims AI wrote it.
  *
  * Logic:
- * 1. Match glossary terms by substring.
- * 2. If a finding rule_id is in ctx and findingRuleId is provided, append howToFix guidance.
- * 3. If no match, return a helpful default with 3 example questions.
+ * 1. Route negative/non-goal & product-feature questions to canonical product knowledge.
+ * 2. Preserve classic glossary term matches and rule-specific howToFix guidance.
+ * 3. On unmatched/gibberish questions, return helpful product-knowledge fallback topics.
  */
 export function offlineAnswer(
   question: string,
@@ -563,7 +579,19 @@ export function offlineAnswer(
   lang: ChatLang = 'en',
   findingRuleId?: string,
 ): string {
+  const ruleId = findingRuleId ?? ctx.rule_id;
+  const kbMatch = matchProductKnowledge(question);
   const matched = matchGlossaryEntries(question);
+
+  if (!ruleId && kbMatch) {
+    const onlyGenericGlossary =
+      matched.length === 0 ||
+      matched.every((m) => GENERIC_GLOSSARY_IDS.has(m.id));
+    if (kbMatch.category === 'non_goal' || onlyGenericGlossary || kbMatch.coversFlags?.length) {
+      return formatProductKnowledgeAnswer(kbMatch, lang);
+    }
+  }
+
   const lines: string[] = [];
 
   if (matched.length > 0) {
@@ -579,7 +607,6 @@ export function offlineAnswer(
   }
 
   // Append howToFix guidance if we have a rule context
-  const ruleId = findingRuleId ?? ctx.rule_id;
   if (ruleId) {
     const guidance = getHowToFix(ruleId, lang);
     if (matched.length === 0) {
@@ -597,44 +624,20 @@ export function offlineAnswer(
     );
     lines.push(guidance.whatItMeans);
     if (guidance.steps.length > 0) {
-      lines.push(
-        lang === 'hi' ? 'Steps:' : 'Steps:'
-      );
+      lines.push('Steps:');
       guidance.steps.forEach((s, i) => lines.push(`${i + 1}. ${s}`));
     }
-    lines.push(
-      lang === 'hi'
-        ? `Verify: ${guidance.verify}`
-        : `Verify: ${guidance.verify}`
-    );
+    lines.push(`Verify: ${guidance.verify}`);
     if (guidance.caution) {
-      lines.push(
-        lang === 'hi'
-          ? `Note: ${guidance.caution}`
-          : `Note: ${guidance.caution}`
-      );
+      lines.push(`Note: ${guidance.caution}`);
     }
   }
 
   if (lines.length === 0) {
-    // Default fallback with 3 example questions
-    const examples =
-      lang === 'hi'
-        ? [
-            '"circular dependency kya hai"',
-            '"broken import kaise theek karein"',
-            '"severity aur confidence mein kya fark hai"',
-          ]
-        : [
-            '"What is a circular dependency?"',
-            '"How do I fix a broken import?"',
-            '"What is the difference between severity and confidence?"',
-          ];
-    const intro =
-      lang === 'hi'
-        ? 'Offline help kisi bhi glossary term ke liye kaam karta hai. In sawaalon mein se ek try karo:'
-        : 'Offline help works for any glossary term. Try asking one of these:';
-    return `${intro}\n\n${examples.join('\n')}`;
+    if (kbMatch) {
+      return formatProductKnowledgeAnswer(kbMatch, lang);
+    }
+    return getProductKnowledgeFallback(lang);
   }
 
   return lines.join('\n');

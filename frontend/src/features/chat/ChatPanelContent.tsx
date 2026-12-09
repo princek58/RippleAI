@@ -139,15 +139,20 @@ export const ChatPanelContent: React.FC<ChatPanelContentProps> = ({ onSendMessag
   const screenExamples = getScreenExamples(ctx.screen, lang);
 
   // Status badge
-  let statusText = 'Offline help only';
+  let statusText = 'Product help (no AI key)';
+  let statusTitle = 'Answers from built-in product knowledge when no AI key is configured';
   if (!selectedProjectId) {
-    statusText = 'Offline help only';
+    statusText = 'Product help (no AI key)';
+    statusTitle = 'Answers from built-in product knowledge until a project is selected or AI key is configured';
   } else if (aiStatus?.configured === false) {
-    statusText = 'AI not set up';
+    statusText = 'Product help (no AI key)';
+    statusTitle = 'No AI key configured — answering from built-in product knowledge';
   } else if (aiSettings && !aiSettings.ai_enabled) {
     statusText = 'AI off for this project';
+    statusTitle = 'AI is turned off for this project — using built-in product knowledge';
   } else {
     statusText = 'AI on';
+    statusTitle = 'AI chat active for this project';
   }
 
   // Scroll to bottom on new messages
@@ -304,11 +309,12 @@ export const ChatPanelContent: React.FC<ChatPanelContentProps> = ({ onSendMessag
         className="flex flex-col border-b border-theme-border bg-theme-surface/90 backdrop-blur-sm flex-shrink-0 select-none"
       >
         <div className="flex items-center justify-between px-4 py-2.5">
-          <div className="flex items-center gap-2">
-            <h1 className="font-heading font-semibold text-sm text-theme-text pointer-events-none">Ripple AI</h1>
+          <div className="flex items-center gap-2 min-w-0">
+            <h1 className="font-heading font-semibold text-sm text-theme-text pointer-events-none shrink-0">Ripple AI</h1>
             <span
               data-testid="chat-status-badge"
-              className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-theme-surface-active text-theme-text border border-theme-border pointer-events-none"
+              title={statusTitle}
+              className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-theme-surface-active text-theme-text border border-theme-border truncate max-w-[175px]"
             >
               {statusText}
             </span>

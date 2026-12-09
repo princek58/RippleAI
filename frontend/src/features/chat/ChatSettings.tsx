@@ -81,11 +81,11 @@ export const ChatSettings: React.FC<ChatSettingsProps> = ({ onBack }) => {
   };
 
   // Status badge text
-  let statusBadge = 'Offline help only';
+  let statusBadge = 'Product help (no AI key)';
   if (!hasProject) {
-    statusBadge = 'Offline help only';
+    statusBadge = 'Product help (no AI key)';
   } else if (aiStatus?.configured === false) {
-    statusBadge = 'AI not set up';
+    statusBadge = 'Product help (no AI key)';
   } else if (!aiEnabled) {
     statusBadge = 'AI off for this project';
   } else {
